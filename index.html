@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NeoCare AI | NICU Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <h2>NeoCare</h2>
+                <span>AI NICU</span>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active">▦ <span>Dashboard</span></a>
+            <a>♡ <span>Patient Monitoring</span></a>
+            <a>◉ <span>AI Predictions</span></a>
+            <a>⚠ <span>Alerts</span></a>
+            <a>◫ <span>Reports</span></a>
+            <a>⚙ <span>Settings</span></a>
+        </nav>
+
+        <div class="system-status">
+            <div class="status-dot"></div>
+            <div>
+                <strong>System Online</strong>
+                <small>All sensors connected</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="small-title">NEONATAL INTENSIVE CARE UNIT</p>
+                <h1>Monitoring Dashboard</h1>
+            </div>
+
+            <div class="top-actions">
+                <div class="live">
+                    <span></span> LIVE MONITORING
+                </div>
+
+                <div class="doctor">
+                    <div class="avatar">DR</div>
+                    <div>
+                        <strong>Dr. Rao</strong>
+                        <small>Neonatologist</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ALERT BANNER -->
+        <section class="alert-banner" id="alertBanner">
+
+            <div class="alert-icon">!</div>
+
+            <div>
+                <strong>Critical Alert Detected</strong>
+                <p>
+                    Baby 04 — SpO₂ below safe range.
+                    Immediate attention required.
+                </p>
+            </div>
+
+            <button onclick="acknowledgeAlert()">Acknowledge</button>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-icon blue">♙</div>
+                <div>
+                    <span>Total Babies</span>
+                    <strong>06</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">✓</div>
+                <div>
+                    <span>Stable</span>
+                    <strong>04</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">◉</div>
+                <div>
+                    <span>Observation</span>
+                    <strong>01</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon red">!</div>
+                <div>
+                    <span>Critical</span>
+                    <strong>01</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FILTER -->
+        <section class="filter-section">
+
+            <div>
+                <h2>Patient Overview</h2>
+                <p>Real-time neonatal vital monitoring</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter active" onclick="filterBabies('all',this)">
+                    All
+                </button>
+
+                <button class="filter" onclick="filterBabies('stable',this)">
+                    Stable
+                </button>
+
+                <button class="filter" onclick="filterBabies('observation',this)">
+                    Observation
+                </button>
+
+                <button class="filter" onclick="filterBabies('critical',this)">
+                    Critical
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT CARDS -->
+        <section class="patient-grid" id="patientGrid">
+
+            <!-- BABY 01 -->
+            <div class="patient-card stable-card" data-status="stable">
+
+                <div class="patient-header">
+
+                    <div>
+                        <span class="baby-label">BABY 01</span>
+                        <h3>Baby Aarav</h3>
+                    </div>
+
+                    <span class="status stable">
+                        ● Stable
+                    </span>
+
+                </div>
+
+                <div class="baby-info">
+                    <span>Bed 01</span>
+                    <span>•</span>
+                    <span>Day 5</span>
+                    <span>•</span>
+                    <span>Nurse Priya</span>
+                </div>
+
+                <div class="vitals">
+
+                    <div class="vital">
+                        <span>♥</span>
+                        <small>Heart Rate</small>
+                        <strong>142 <i>bpm</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>◉</span>
+                        <small>SpO₂</small>
+                        <strong>97 <i>%</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>♨</span>
+                        <small>Temperature</small>
+                        <strong>36.7 <i>°C</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>⚖</span>
+                        <small>Weight</small>
+                        <strong>2.1 <i>kg</i></strong>
+                    </div>
+
+                </div>
+
+                <div class="patient-footer">
+                    <span>Last update: <b>Just now</b></span>
+                    <button onclick="openPatient('Baby Aarav')">
+                        View Details →
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- BABY 02 -->
+            <div class="patient-card stable-card" data-status="stable">
+
+                <div class="patient-header">
+
+                    <div>
+                        <span class="baby-label">BABY 02</span>
+                        <h3>Baby Diya</h3>
+                    </div>
+
+                    <span class="status stable">
+                        ● Stable
+                    </span>
+
+                </div>
+
+                <div class="baby-info">
+                    <span>Bed 02</span>
+                    <span>•</span>
+                    <span>Day 8</span>
+                    <span>•</span>
+                    <span>Nurse Anitha</span>
+                </div>
+
+                <div class="vitals">
+
+                    <div class="vital">
+                        <span>♥</span>
+                        <small>Heart Rate</small>
+                        <strong>138 <i>bpm</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>◉</span>
+                        <small>SpO₂</small>
+                        <strong>98 <i>%</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>♨</span>
+                        <small>Temperature</small>
+                        <strong>36.5 <i>°C</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>⚖</span>
+                        <small>Weight</small>
+                        <strong>1.9 <i>kg</i></strong>
+                    </div>
+
+                </div>
+
+                <div class="patient-footer">
+                    <span>Last update: <b>12 sec ago</b></span>
+                    <button onclick="openPatient('Baby Diya')">
+                        View Details →
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- BABY 03 -->
+            <div class="patient-card observation-card" data-status="observation">
+
+                <div class="patient-header">
+
+                    <div>
+                        <span class="baby-label">BABY 03</span>
+                        <h3>Baby Vihaan</h3>
+                    </div>
+
+                    <span class="status observation">
+                        ● Observation
+                    </span>
+
+                </div>
+
+                <div class="baby-info">
+                    <span>Bed 03</span>
+                    <span>•</span>
+                    <span>Day 3</span>
+                    <span>•</span>
+                    <span>Nurse Kavya</span>
+                </div>
+
+                <div class="vitals">
+
+                    <div class="vital">
+                        <span>♥</span>
+                        <small>Heart Rate</small>
+                        <strong>156 <i>bpm</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>◉</span>
+                        <small>SpO₂</small>
+                        <strong>94 <i>%</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>♨</span>
+                        <small>Temperature</small>
+                        <strong>37.2 <i>°C</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>⚖</span>
+                        <small>Weight</small>
+                        <strong>1.7 <i>kg</i></strong>
+                    </div>
+
+                </div>
+
+                <div class="patient-footer">
+                    <span>Last update: <b>8 sec ago</b></span>
+                    <button onclick="openPatient('Baby Vihaan')">
+                        View Details →
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- BABY 04 -->
+            <div class="patient-card critical-card" data-status="critical">
+
+                <div class="patient-header">
+
+                    <div>
+                        <span class="baby-label">BABY 04</span>
+                        <h3>Baby Anaya</h3>
+                    </div>
+
+                    <span class="status critical">
+                        ● Critical
+                    </span>
+
+                </div>
+
+                <div class="baby-info">
+                    <span>Bed 04</span>
+                    <span>•</span>
+                    <span>Day 2</span>
+                    <span>•</span>
+                    <span>Nurse Meena</span>
+                </div>
+
+                <div class="vitals">
+
+                    <div class="vital danger">
+                        <span>♥</span>
+                        <small>Heart Rate</small>
+                        <strong id="heartRate">118 <i>bpm</i></strong>
+                    </div>
+
+                    <div class="vital danger">
+                        <span>◉</span>
+                        <small>SpO₂</small>
+                        <strong id="spo2">88 <i>%</i></strong>
+                    </div>
+
+                    <div class="vital danger">
+                        <span>♨</span>
+                        <small>Temperature</small>
+                        <strong id="temperature">38.4 <i>°C</i></strong>
+                    </div>
+
+                    <div class="vital">
+                        <span>⚖</span>
+                        <small>Weight</small>
+                        <strong>1.5 <i>kg</i></strong>
+                    </div>
+
+                </div>
+
+                <div class="patient-footer">
+                    <span>Last update: <b>Just now</b></span>
+                    <button onclick="openPatient('Baby Anaya')">
+                        View Details →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="analytics-grid">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="section-label">LIVE ANALYTICS</span>
+                        <h2>24-Hour Vital Trend</h2>
+                    </div>
+
+                    <select id="chartSelect" onchange="changeChart()">
+                        <option value="heart">Heart Rate</option>
+                        <option value="spo2">SpO₂</option>
+                        <option value="temp">Temperature</option>
+                    </select>
+
+                </div>
+
+                <canvas id="vitalChart"></canvas>
+
+            </div>
+
+
+            <!-- AI PANEL -->
+            <div class="panel ai-panel">
+
+                <div class="ai-header">
+
+                    <div class="ai-icon">✦</div>
+
+                    <div>
+                        <span class="section-label">AI HEALTH ASSESSMENT</span>
+                        <h2>Baby 04</h2>
+                    </div>
+
+                </div>
+
+                <div class="risk-box">
+
+                    <div>
+                        <small>CURRENT RISK LEVEL</small>
+                        <h2>HIGH RISK</h2>
+                    </div>
+
+                    <div class="confidence">
+                        <strong>94%</strong>
+                        <span>Confidence</span>
+                    </div>
+
+                </div>
+
+                <p class="ai-message">
+                    AI model detected abnormal SpO₂ and elevated
+                    temperature patterns. Immediate clinical
+                    assessment is recommended.
+                </p>
+
+                <div class="prediction">
+
+                    <div>
+                        <span>Prediction</span>
+                        <strong>Deterioration Risk</strong>
+                    </div>
+
+                    <div>
+                        <span>Next 30 min</span>
+                        <strong class="red-text">87%</strong>
+                    </div>
+
+                </div>
+
+                <button class="action-btn" onclick="showAIAlert()">
+                    Review AI Assessment
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <span>NeoCare AI • Smart Neonatal Monitoring System</span>
+            <span>ESP32 IoT • AI Analytics • Real-Time Monitoring</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
